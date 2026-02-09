@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Escala Braden Q</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 500px; width: 100%; }
+        h2 { color: #2c3e50; text-align: center; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #34495e; }
+        select { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ddd; font-size: 14px; }
+        .result-box { margin-top: 20px; padding: 15px; border-radius: 8px; text-align: center; font-weight: bold; display: none; }
+        .low-risk { background-color: #d4edda; color: #155724; }
+        .high-risk { background-color: #f8d7da; color: #721c24; }
+        button { width: 100%; padding: 12px; background-color: #3498db; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        button:hover { background-color: #2980b9; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Escala Braden Q (Pediátrica)</h2>
+    
+    <div id="quiz">
+        </div>
+
+    <button onclick="calcularRiesgo()">Calcular Puntaje</button>
+
+    <div id="resultado" class="result-box"></div>
+</div>
+
+<script>
+    const criterios = [
+        { id: 'movilidad', label: 'Movilidad', opciones: ['Completamente inmóvil', 'Muy limitada', 'Ligeramente limitada', 'Sin limitaciones'] },
+        { id: 'actividad', label: 'Actividad', opciones: ['Encamado', 'Silla', 'Camina ocasionalmente', 'Camina frecuentemente'] },
+        { id: 'sensorial', label: 'Percepción Sensorial', opciones: ['Completamente limitada', 'Muy limitada', 'Ligeramente limitada', 'Sin limitaciones'] },
+        { id: 'humedad', label: 'Humedad', opciones: ['Constantemente húmedo', 'A menudo húmedo', 'Ocasionalmente húmedo', 'Raramente húmedo'] },
+        { id: 'friccion', label: 'Fricción y Cizallamiento', opciones: ['Problema significativo', 'Problema potencial', 'Sin problema aparente', 'No aplica (4 pts)'] },
+        { id: 'nutricion', label: 'Nutrición', opciones: ['Muy pobre', 'Inadecuada', 'Adecuada', 'Excelente'] },
+        { id: 'perfusion', label: 'Perfusión Tisular y Oxigenación', opciones: ['Extremadamente comprometida', 'Comprometida', 'Adecuada', 'Excelente'] }
+    ];
+
+    const quizDiv = document.getElementById('quiz');
+    criterios.forEach(c => {
+        let html = `<div class="form-group">
+            <label>${c.label}</label>
+            <select id="${c.id}">
+                <option value="1">1 - ${c.opciones[0]}</option>
+                <option value="2">2 - ${c.opciones[1]}</option>
+                <option value="3">3 - ${c.opciones[2]}</option>
+                <option value="4" selected>4 - ${c.opciones[3]}</option>
+            </select>
+        </div>`;
+        quizDiv.innerHTML += html;
+    });
+
+    function calcularRiesgo() {
+        let total = 0;
+        criterios.forEach(c => {
+            total += parseInt(document.getElementById(c.id).value);
+        });
+
+        const resDiv = document.getElementById('resultado');
+        resDiv.style.display = 'block';
+        
+        let mensaje = `Puntaje Total: ${total} - `;
+        if (total <= 16) {
+            mensaje += "RIESGO ALTO";
+            resDiv.className = "result-box high-risk";
+        } else {
+            mensaje += "RIESGO BAJO / SIN RIESGO";
+            resDiv.className = "result-box low-risk";
+        }
+        resDiv.innerHTML = mensaje;
+    }
+</script>
+
+</body>
+</html>
